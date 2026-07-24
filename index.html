@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ikkie's Tikka6 | Street Food at Crystal Mall, Eldorado Park</title>
+<meta name="description" content="Ikkie's Tikka6 — flame-grilled bunny chow, curry bunnies and loaded chips at Crystal Mall, Eldorado Park. Order on WhatsApp for pickup.">
+<meta name="theme-color" content="#0f0f0f">
+
+<!-- Open Graph -->
+<meta property="og:type" content="restaurant.restaurant">
+<meta property="og:title" content="Ikkie's Tikka6 | Your Street Food Destination">
+<meta property="og:description" content="Flame-grilled bunny chow, curry bunnies and loaded chips at Crystal Mall, Eldorado Park. Order on WhatsApp.">
+<meta property="og:image" content="assets/img/hero-poster.jpg">
+<meta property="og:url" content="https://ikkiestikka6.example.com/">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ikkie's Tikka6 | Your Street Food Destination">
+<meta name="twitter:description" content="Flame-grilled bunny chow, curry bunnies and loaded chips at Crystal Mall, Eldorado Park.">
+<meta name="twitter:image" content="assets/img/hero-poster.jpg">
+
+<style>
+/* ==========================================================================
+   Ikkie's Tikka6 — Landing Page Styles
+   Brand: warm cinematic street food. Charcoal + flame orange + ember gold.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,600&display=swap');
+
+/* ---------- Design tokens ---------- */
+:root{
+  /* Brand palette (swap these to re-skin the whole site) */
+  --color-charcoal: #0f0f0f;      /* primary background */
+  --color-charcoal-2: #1a1512;    /* elevated surface, warm-tinted */
+  --color-charcoal-3: #241d18;    /* card / hover surface */
+  --color-orange: #E8591C;        /* primary brand accent */
+  --color-orange-deep: #b8420f;   /* pressed / shadow state */
+  --color-orange-soft: rgba(232,89,28,0.14);
+  --color-gold: #F2B705;          /* ember accent — stars, highlights */
+  --color-cream: #F6F4F2;         /* body text on dark */
+  --color-cream-dim: #cfc9c3;     /* secondary text on dark */
+  --color-line: rgba(246,244,242,0.12);
+
+  --font-display: 'Anton', 'Arial Narrow', Impact, sans-serif;
+  --font-script: 'Caveat', 'Segoe Script', cursive;
+  --font-body: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --h1-size: clamp(3rem, 9vw, 7rem);
+  --h2-size: clamp(2rem, 5vw, 3.25rem);
+  --h3-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  --h4-size: 1.1rem;
+
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --radius-sm: 8px;
+  --container: 1180px;
+  --nav-height: 76px;
+
+  --shadow-soft: 0 12px 30px rgba(0,0,0,0.35);
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior: auto; }
+  *, *::before, *::after{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+body{
+  margin: 0;
+  background: var(--color-charcoal);
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img{ max-width: 100%; display: block; }
+a{ color: inherit; text-decoration: none; }
+ul{ margin: 0; padding: 0; list-style: none; }
+h1,h2,h3,h4{ margin: 0; font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.01em; line-height: 1.02; }
+p{ margin: 0; }
+button{ font: inherit; }
+
+:focus-visible{
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.container{
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+@media (min-width: 640px){ .container{ padding-inline: 32px; } }
+@media (min-width: 1024px){ .container{ padding-inline: 40px; } }
+
+.visually-hidden{
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0; padding: 0; margin: -1px;
+}
+
+.eyebrow{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-orange);
+}
+.eyebrow::before{
+  content: "";
+  width: 22px; height: 2px;
+  background: var(--color-orange);
+}
+
+.section-head{
+  position: relative;
+  max-width: 640px;
+  margin-bottom: 44px;
+}
+.section-head h2{ margin-top: 10px; color: var(--color-cream); }
+.section-head p{ margin-top: 14px; color: var(--color-cream-dim); font-size: 1.05rem; }
+
+/* Recurring numeral-6 watermark — signature device echoing the "TIKKA6" mark */
+.section{ position: relative; overflow: hidden; }
+.section-six{
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: clamp(14rem, 34vw, 26rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(246,244,242,0.05);
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.section-six.pos-right{ right: -3%; top: -6%; }
+.section-six.pos-left{ left: -4%; bottom: -10%; }
+.section > .container{ position: relative; z-index: 1; }
+
+/* ---------- Buttons ---------- */
+.btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.98rem;
+  letter-spacing: 0.01em;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+.btn:hover{ transform: translateY(-2px); }
+.btn:active{ transform: translateY(0); }
+.btn-primary{
+  background: var(--color-orange);
+  color: #16110c;
+  box-shadow: 0 10px 24px rgba(232,89,28,0.35);
+}
+.btn-primary:hover{ background: #f0692c; box-shadow: 0 14px 30px rgba(232,89,28,0.45); }
+.btn-outline{
+  background: transparent;
+  color: var(--color-cream);
+  border-color: var(--color-line);
+}
+.btn-outline:hover{ border-color: var(--color-orange); color: var(--color-orange); }
+.btn-sm{ padding: 10px 18px; font-size: 0.85rem; }
+.btn-block{ width: 100%; }
+.btn-icon{ width: 18px; height: 18px; flex: none; }
+
+/* ---------- Header / nav ---------- */
+.site-header{
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  background: rgba(15,15,15,0.86);
+  backdrop-filter: saturate(140%) blur(10px);
+  border-bottom: 1px solid var(--color-line);
+}
+.nav-row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.logo{
+  display: flex;
+  flex-direction: column;
+  line-height: 0.95;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+}
+.logo .logo-script{
+  font-family: var(--font-script);
+  text-transform: none;
+  font-size: 1.05rem;
+  color: var(--color-cream-dim);
+  font-weight: 700;
+  margin-bottom: -2px;
+}
+.logo .logo-main{
+  font-size: 1.55rem;
+  color: var(--color-cream);
+}
+.logo .logo-main span{ color: var(--color-orange); }
+
+.nav-links{
+  display: none;
+  align-items: center;
+  gap: 34px;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.nav-links a{
+  position: relative;
+  padding: 6px 0;
+  color: var(--color-cream-dim);
+}
+.nav-links a:hover{ color: var(--color-cream); }
+.nav-links a::after{
+  content: "";
+  position: absolute;
+  left: 0; right: 100%;
+  bottom: 0;
+  height: 2px;
+  background: var(--color-orange);
+  transition: right 0.2s ease;
+}
+.nav-links a:hover::after{ right: 0; }
+
+.nav-cta{ display: none; }
+
+.hamburger{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px; height: 44px;
+  background: transparent;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  color: var(--color-cream);
+}
+.hamburger svg{ width: 20px; height: 20px; }
+
+@media (min-width: 1024px){
+  .nav-links{ display: flex; }
+  .nav-cta{ display: inline-flex; }
+  .hamburger{ display: none; }
+}
+
+.mobile-menu{
+  position: fixed;
+  inset: var(--nav-height) 0 0 0;
+  background: var(--color-charcoal);
+  z-index: 49;
+  padding: 28px 20px;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+}
+.mobile-menu.is-open{ display: flex; }
+.mobile-menu a{
+  padding: 16px 6px;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-cream);
+}
+.mobile-menu .btn{ margin-top: 20px; }
+
+/* ---------- Hero ---------- */
+.hero{
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: flex-end;
+  background-image:
+    linear-gradient(180deg, rgba(15,15,15,0.35) 0%, rgba(15,15,15,0.55) 40%, rgba(15,15,15,0.96) 92%),
+    linear-gradient(90deg, rgba(15,15,15,0.92) 0%, rgba(15,15,15,0.35) 55%, rgba(15,15,15,0.15) 100%),
+    url("../img/hero-poster.jpg");
+  background-size: cover;
+  background-position: top center;
+  padding-top: calc(var(--nav-height) + 40px);
+}
+.hero-inner{
+  width: 100%;
+  padding-bottom: 64px;
+}
+.hero-badge{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-orange);
+  color: #16110c;
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: 999px;
+  margin-bottom: 22px;
+  transform: rotate(-2deg);
+}
+.hero-title{
+  color: var(--color-cream);
+}
+.hero-title .line-script{
+  display: block;
+  font-family: var(--font-script);
+  text-transform: none;
+  color: var(--color-cream);
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1;
+}
+.hero-title .line-main{
+  display: flex;
+  align-items: baseline;
+  gap: 0.15em;
+  font-size: var(--h1-size);
+  color: var(--color-orange);
+  text-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+.hero-title .line-main .digit{
+  font-size: 0.86em;
+  -webkit-text-stroke: 3px var(--color-cream);
+  color: var(--color-charcoal);
+  paint-order: stroke fill;
+}
+.hero-tagline{
+  font-family: var(--font-script);
+  color: var(--color-gold);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+  margin-top: 14px;
+}
+.hero-sub{
+  margin-top: 18px;
+  max-width: 540px;
+  color: var(--color-cream-dim);
+  font-size: 1.08rem;
+}
+.hero-actions{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+}
+.hero-meta{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-line);
+  font-size: 0.9rem;
+  color: var(--color-cream-dim);
+  max-width: 640px;
+}
+.hero-meta strong{ color: var(--color-cream); display: block; font-size: 0.98rem; }
+
+/* ---------- Features ---------- */
+.features{ background: var(--color-charcoal); padding-block: 88px; }
+.feature-grid{
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 720px){ .feature-grid{ grid-template-columns: repeat(3, 1fr); } }
+.feature-card{
+  background: var(--color-charcoal-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  padding: 30px 26px;
+}
+.feature-icon{
+  width: 54px; height: 54px;
+  border-radius: 50%;
+  background: var(--color-orange-soft);
+  color: var(--color-orange);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px;
+}
+.feature-icon svg{ width: 26px; height: 26px; }
+.feature-card h3{ font-size: var(--h3-size); color: var(--color-cream); }
+.feature-card p{ margin-top: 10px; color: var(--color-cream-dim); font-size: 0.98rem; }
+
+/* ---------- Menu ---------- */
+.menu{ background: var(--color-charcoal-2); padding-block: 96px; }
+.menu-grid{
+  display: grid;
+  gap: 26px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 720px){ .menu-grid{ grid-template-columns: repeat(3, 1fr); } }
+.menu-card{
+  background: var(--color-charcoal-3);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+}
+.menu-card-media{ position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+.menu-card-media img{ width: 100%; height: 100%; object-fit: cover; }
+.menu-card-tag{
+  position: absolute; top: 14px; left: 14px;
+  background: var(--color-gold);
+  color: #16110c;
+  font-weight: 800;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+.menu-card-body{ padding: 22px 22px 24px; flex: 1; display: flex; flex-direction: column; }
+.menu-card-top{ display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.menu-card-top h3{ font-family: var(--font-body); text-transform: none; font-weight: 800; font-size: 1.15rem; color: var(--color-cream); }
+.menu-card-price{ font-family: var(--font-display); color: var(--color-orange); font-size: 1.3rem; white-space: nowrap; }
+.menu-card-body p{ margin-top: 8px; color: var(--color-cream-dim); font-size: 0.94rem; flex: 1; }
+.menu-card-body .btn{ margin-top: 18px; }
+
+.menu-full{
+  margin-top: 60px;
+  background: var(--color-charcoal-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  padding: 8px;
+}
+.menu-tabs{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px;
+}
+.menu-tab{
+  background: transparent;
+  border: 1px solid var(--color-line);
+  color: var(--color-cream-dim);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.menu-tab[aria-selected="true"]{
+  background: var(--color-orange);
+  border-color: var(--color-orange);
+  color: #16110c;
+}
+.menu-panel{ display: none; padding: 12px 26px 30px; }
+.menu-panel.is-active{ display: block; }
+.menu-panel p.menu-note{ color: var(--color-cream-dim); font-size: 0.9rem; margin-bottom: 14px; font-style: italic; }
+.menu-list{ display: grid; gap: 4px; }
+.menu-list li{
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 12px 4px;
+  border-bottom: 1px dashed var(--color-line);
+}
+.menu-list li:last-child{ border-bottom: none; }
+.menu-list .m-name{ font-weight: 700; color: var(--color-cream); }
+.menu-list .m-name .new-flag{
+  color: var(--color-gold);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.menu-list .m-dots{ flex: 1; border-bottom: 1px dotted var(--color-line); margin-bottom: 5px; }
+.menu-list .m-price{ font-family: var(--font-display); color: var(--color-orange); font-size: 1.02rem; }
+
+.menu-poster-link{
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 40px;
+  padding: 20px;
+  border: 1px dashed var(--color-line);
+  border-radius: var(--radius-md);
+  color: var(--color-cream-dim);
+  font-size: 0.92rem;
+}
+.menu-poster-link img{ width: 60px; height: 60px; object-fit: cover; border-radius: 8px; flex: none; }
+
+/* ---------- Social proof ---------- */
+.social{ background: var(--color-charcoal); padding-block: 96px; }
+.social-columns{
+  display: grid;
+  gap: 46px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 900px){ .social-columns{ grid-template-columns: 1fr 1fr; } }
+
+.testimonial{
+  background: var(--color-charcoal-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  margin-bottom: 18px;
+}
+.stars{ display: flex; gap: 4px; color: var(--color-gold); margin-bottom: 12px; }
+.stars svg{ width: 16px; height: 16px; }
+.testimonial p.quote{ font-size: 1.02rem; color: var(--color-cream); }
+.testimonial .who{ margin-top: 14px; font-size: 0.85rem; color: var(--color-cream-dim); font-weight: 700; }
+
+.insta-head{ display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.insta-head span{ color: var(--color-cream-dim); font-size: 0.92rem; }
+.insta-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.insta-item{
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--color-charcoal-2);
+}
+.insta-item img{ width: 100%; height: 100%; object-fit: cover; }
+.insta-item::after{
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(15,15,15,0) 55%, rgba(15,15,15,0.65) 100%);
+}
+
+/* ---------- Location ---------- */
+.location{ background: var(--color-charcoal-2); padding-block: 96px; }
+.location-grid{
+  display: grid;
+  gap: 34px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 900px){ .location-grid{ grid-template-columns: 1fr 1fr; align-items: stretch; } }
+.location-card{
+  background: var(--color-charcoal-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  padding: 30px;
+}
+.location-row{ display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--color-line); }
+.location-row:last-child{ border-bottom: none; }
+.location-row .ico{ color: var(--color-orange); flex: none; width: 22px; height: 22px; margin-top: 2px; }
+.location-row h4{ font-family: var(--font-body); text-transform: none; font-weight: 800; font-size: 0.98rem; color: var(--color-cream); }
+.location-row p{ color: var(--color-cream-dim); font-size: 0.94rem; margin-top: 4px; }
+.location-row .hours-list{ margin-top: 6px; display: grid; gap: 3px; }
+.location-row .hours-list li{ display: flex; justify-content: space-between; gap: 16px; color: var(--color-cream-dim); font-size: 0.9rem; }
+.location-row .hours-list li span:last-child{ color: var(--color-cream); font-weight: 700; }
+
+.map-frame{
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  min-height: 320px;
+  height: 100%;
+}
+.map-frame iframe{ width: 100%; height: 100%; min-height: 320px; border: 0; filter: grayscale(0.3) contrast(1.05); }
+
+/* ---------- Contact strip ---------- */
+.contact-strip{
+  background: linear-gradient(120deg, var(--color-orange-deep), var(--color-orange));
+  padding-block: 64px;
+  color: #16110c;
+}
+.contact-strip-inner{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+.contact-strip h2{ color: #16110c; font-size: clamp(1.7rem, 4vw, 2.6rem); }
+.contact-strip p{ margin-top: 8px; font-weight: 700; opacity: 0.85; }
+.contact-strip .numbers{ margin-top: 14px; display: flex; gap: 18px; flex-wrap: wrap; font-weight: 800; }
+.contact-strip .numbers a{ text-decoration: underline; text-underline-offset: 4px; }
+.contact-strip-actions{ display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.contact-strip .btn-primary{ background: #16110c; color: var(--color-cream); box-shadow: none; }
+.contact-strip .btn-primary:hover{ background: #241d18; }
+.social-icons{ display: flex; gap: 12px; }
+.social-icons a{
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: rgba(22,17,12,0.14);
+  display: flex; align-items: center; justify-content: center;
+}
+.social-icons svg{ width: 18px; height: 18px; }
+.social-icons a:hover{ background: rgba(22,17,12,0.28); }
+
+/* ---------- Footer ---------- */
+.site-footer{ background: var(--color-charcoal); padding-block: 40px; border-top: 1px solid var(--color-line); }
+.footer-row{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.footer-nav{ display: flex; flex-wrap: wrap; gap: 22px; font-size: 0.88rem; color: var(--color-cream-dim); }
+.footer-nav a:hover{ color: var(--color-cream); }
+.footer-copy{ font-size: 0.82rem; color: var(--color-cream-dim); }
+
+/* Whatsapp float (mobile convenience) */
+.wa-float{
+  position: fixed;
+  right: 18px; bottom: 18px;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: #25D366;
+  color: #0f0f0f;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.4);
+  z-index: 40;
+}
+.wa-float svg{ width: 26px; height: 26px; }
+
+/* Utility */
+.text-center{ text-align: center; }
+.mx-auto{ margin-inline: auto; }
+
+</style>
+
+<!-- LocalBusiness structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FastFoodRestaurant",
+  "name": "Ikkie's Tikka6",
+  "image": "https://ikkiestikka6.example.com/assets/img/hero-poster.jpg",
+  "url": "https://ikkiestikka6.example.com/",
+  "telephone": "+27789777456",
+  "priceRange": "R20 - R110",
+  "servesCuisine": ["Street Food", "South African", "Bunny Chow", "Grill"],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "44 George Elliot Avenue, Extension 6, Crystal Mall",
+    "addressLocality": "Eldorado Park",
+    "addressRegion": "Gauteng",
+    "addressCountry": "ZA"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday"], "opens": "10:00", "closes": "20:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "10:00", "closes": "21:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "10:00", "closes": "19:00" }
+  ],
+  "sameAs": [
+    "https://www.instagram.com/IkkiesTikka6",
+    "https://www.tiktok.com/@IkkiesTikka6",
+    "https://www.facebook.com/IkkiesTikka6"
+  ]
+}
+</script>
+</head>
+<body data-wa-number="27789777456">
+
+<a class="visually-hidden" href="#main">Skip to content</a>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="container nav-row">
+    <a href="#top" class="logo" aria-label="Ikkie's Tikka6 home">
+      <span class="logo-script">Ikkie's</span>
+      <span class="logo-main">TIKKA<span>6</span></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#location">Location</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a class="btn btn-primary btn-sm nav-cta" data-wa-general href="#" aria-label="Order on WhatsApp">
+      <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.76.46 3.48 1.34 5L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.55-3.7 8.23-8.25 8.23zm4.52-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.65.81-.79.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.4 1.02 2.57.12.17 1.75 2.67 4.24 3.74.59.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+      Order on WhatsApp
+    </a>
+
+    <button class="hamburger" data-hamburger type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" data-mobile-menu>
+  <a href="#menu">Menu</a>
+  <a href="#about">About</a>
+  <a href="#location">Location</a>
+  <a href="#contact">Contact</a>
+  <a class="btn btn-primary btn-block" data-wa-general href="#">Order on WhatsApp</a>
+</div>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="container hero-inner">
+      <span class="hero-badge">New flavours</span>
+      <h1 class="hero-title">
+        <span class="line-script">Ikkie's</span>
+        <span class="line-main">TIKKA<span class="digit">6</span></span>
+      </h1>
+      <p class="hero-tagline">Your Street Food Destination!</p>
+      <p class="hero-sub">Flame-grilled meats, loaded chips, and Durban-style bunny chow — made fresh at Crystal Mall, ready when you are.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" data-wa-general href="#">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.76.46 3.48 1.34 5L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.55-3.7 8.23-8.25 8.23zm4.52-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.65.81-.79.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.4 1.02 2.57.12.17 1.75 2.67 4.24 3.74.59.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+          Order on WhatsApp
+        </a>
+        <a class="btn btn-outline" href="#menu">View Menu</a>
+      </div>
+
+      <div class="hero-meta">
+        <div>
+          <strong>Eldos' Foodies Knows</strong>
+          Flaming flavour, big satisfaction.
+        </div>
+        <div>
+          <strong>44 George Elliot Avenue</strong>
+          Extension 6, Crystal Mall
+        </div>
+        <div>
+          <strong>@IkkiesTikka6</strong>
+          Follow us for daily specials.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="features section" id="about">
+    <span class="section-six pos-right" aria-hidden="true">6</span>
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Big flavour, bigger satisfaction</span>
+        <h2>Why Eldos keeps coming back</h2>
+        <p>Every bunny is built to order — grilled hot, piled high, and wrapped in our signature spice blend.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2c1 3-2 4-2 7a4 4 0 0 0 8 0c0-1-1-2-1-2 .5 2-1 3-1 3-1-2 1-3-1-6-1 2-3 3-3-2z"/></svg>
+          </div>
+          <h3>Flaming Flavor</h3>
+          <p>Marinated in our signature tikka spices and finished over open flame for a real smoky char.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 21l7-7M14.5 6.5l3 3M8 15l1.5-4.5L14 6l4 4-4.5 4.5L9 16l-1-1z"/></svg>
+          </div>
+          <h3>Perfectly Grilled</h3>
+          <p>Chicken, beef, boerie and polony grilled fresh to order — never sitting, never soggy.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-4-6.3 4 1.7-7L2 9.2l7.1-.6z"/></svg>
+          </div>
+          <h3>Eldos' Approved</h3>
+          <p>Trusted by the neighbourhood as the go-to street food destination at Crystal Mall.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MENU ============ -->
+  <section class="menu section" id="menu">
+    <span class="section-six pos-left" aria-hidden="true">6</span>
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Fan favourites</span>
+        <h2>Menu highlights</h2>
+        <p>A few of the bunnies Eldos orders on repeat. Tap any card to send your order straight to WhatsApp.</p>
+      </div>
+
+      <div class="menu-grid">
+        <article class="menu-card">
+          <div class="menu-card-media">
+            <span class="menu-card-tag">New</span>
+            <img src="assets/img/item-1.jpg" alt="Grilled chicken tikka fillet bunny loaded with seasoned chips, in a fresh half loaf" loading="lazy" width="700" height="609">
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <h3>Grilled Chicken Tikka Fillet Bunny</h3>
+              <span class="menu-card-price">R70</span>
+            </div>
+            <p>Tender grilled chicken breast marinated in our signature tikka spices, loaded into a fresh half loaf.</p>
+            <a class="btn btn-primary btn-block btn-sm" href="#" data-wa-item="Grilled Chicken Tikka Fillet Bunny" data-wa-price="R70">Add to WhatsApp order</a>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-media">
+            <img src="assets/img/item-2.jpg" alt="Half beef curry bunny, slow-cooked beef curry served in a fresh half loaf" loading="lazy" width="700" height="574">
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <h3>Half Beef Bunny</h3>
+              <span class="menu-card-price">R110</span>
+            </div>
+            <p>A generous portion of slow-cooked beef curry, served in a fresh half loaf with authentic spices.</p>
+            <a class="btn btn-primary btn-block btn-sm" href="#" data-wa-item="Half Beef Bunny" data-wa-price="R110">Add to WhatsApp order</a>
+          </div>
+        </article>
+
+        <article class="menu-card">
+          <div class="menu-card-media">
+            <img src="assets/img/item-3.jpg" alt="Russian bunny special topped with smoky Russian sausage and crispy chips" loading="lazy" width="700" height="609">
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-card-top">
+              <h3>Russian Bunny Special</h3>
+              <span class="menu-card-price">R50</span>
+            </div>
+            <p>A smoky Russian sausage topped with our famous crispy, seasoned chips.</p>
+            <a class="btn btn-primary btn-block btn-sm" href="#" data-wa-item="Russian Bunny Special" data-wa-price="R50">Add to WhatsApp order</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Full menu -->
+      <div class="menu-full">
+        <div class="menu-tabs" role="tablist" aria-label="Full menu categories">
+          <button class="menu-tab" role="tab" data-menu-tab="starters" aria-selected="true">Starters &amp; Sides</button>
+          <button class="menu-tab" role="tab" data-menu-tab="bunnies" aria-selected="false">Bunnies</button>
+          <button class="menu-tab" role="tab" data-menu-tab="curry" aria-selected="false">Curry Bunnies</button>
+        </div>
+
+        <div class="menu-panel is-active" data-menu-panel="starters">
+          <p class="menu-note">Golden, crispy chips seasoned with our signature spice blend.</p>
+          <ul class="menu-list">
+            <li><span class="m-name">Mini Chips</span><span class="m-dots"></span><span class="m-price">R25</span></li>
+            <li><span class="m-name">Small Chips</span><span class="m-dots"></span><span class="m-price">R35</span></li>
+            <li><span class="m-name">Medium Chips</span><span class="m-dots"></span><span class="m-price">R60</span></li>
+            <li><span class="m-name">Large Chips</span><span class="m-dots"></span><span class="m-price">R70</span></li>
+          </ul>
+        </div>
+
+        <div class="menu-panel" data-menu-panel="bunnies">
+          <ul class="menu-list">
+            <li><span class="m-name">Champ Bunny</span><span class="m-dots"></span><span class="m-price">R20</span></li>
+            <li><span class="m-name">Chip &amp; Cheese Bunny</span><span class="m-dots"></span><span class="m-price">R25</span></li>
+            <li><span class="m-name">French Polony Bunny</span><span class="m-dots"></span><span class="m-price">R25</span></li>
+            <li><span class="m-name">French Polony Bunny Special</span><span class="m-dots"></span><span class="m-price">R45</span></li>
+            <li><span class="m-name">Russian Bunny</span><span class="m-dots"></span><span class="m-price">R38</span></li>
+            <li><span class="m-name">Russian Bunny Special</span><span class="m-dots"></span><span class="m-price">R50</span></li>
+            <li><span class="m-name">Vienna Bunny</span><span class="m-dots"></span><span class="m-price">R35</span></li>
+            <li><span class="m-name">Vienna Bunny Special</span><span class="m-dots"></span><span class="m-price">R50</span></li>
+            <li><span class="m-name">Garlic Polony Bunny</span><span class="m-dots"></span><span class="m-price">R35</span></li>
+            <li><span class="m-name">Patty Bunny</span><span class="m-dots"></span><span class="m-price">R45</span></li>
+            <li><span class="m-name">Patty Bunny Special</span><span class="m-dots"></span><span class="m-price">R65</span></li>
+            <li><span class="m-name">Grilled Chicken Tikka Fillet Bunny<span class="new-flag">NEW</span></span><span class="m-dots"></span><span class="m-price">R70</span></li>
+          </ul>
+        </div>
+
+        <div class="menu-panel" data-menu-panel="curry">
+          <p class="menu-note">Slow-cooked curries served in fresh bread with authentic spices.</p>
+          <ul class="menu-list">
+            <li><span class="m-name">Quarter Chicken Bunny</span><span class="m-dots"></span><span class="m-price">R55</span></li>
+            <li><span class="m-name">Half Chicken Bunny</span><span class="m-dots"></span><span class="m-price">R100</span></li>
+            <li><span class="m-name">Quarter Beef Bunny</span><span class="m-dots"></span><span class="m-price">R60</span></li>
+            <li><span class="m-name">Half Beef Bunny</span><span class="m-dots"></span><span class="m-price">R110</span></li>
+            <li><span class="m-name">Steak Curry Bunny</span><span class="m-dots"></span><span class="m-price">R80</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <a class="menu-poster-link" href="assets/img/menu-poster.jpg" target="_blank" rel="noopener">
+        <img src="assets/img/menu-poster.jpg" alt="Full Ikkie's Tikka6 menu poster with prices" loading="lazy" width="60" height="60">
+        <span>Prefer the original menu board? View the full printable menu poster.</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ SOCIAL PROOF ============ -->
+  <section class="social section">
+    <span class="section-six pos-right" aria-hidden="true">6</span>
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">What Eldos is saying</span>
+        <h2>Loved by the neighbourhood</h2>
+      </div>
+
+      <div class="social-columns">
+        <div>
+          <div class="testimonial">
+            <div class="stars" aria-label="5 out of 5 stars">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-4-6.3 4 1.7-7L2 9.2l7.1-.6z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-4-6.3 4 1.7-7L2 9.2l7.1-.6z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-4-6.3 4 1.7-7L2 9.2l7.1-.6z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-4-6.3 4 1.7-7L2 9.2l7.1-.6z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-4-6.3 4 1.7-7L2 9.2l7.1-.6z"/></svg>
+            </div>
+            <p class="quote">"The Russian bunny special is unmatched. Chips still crunchy under all that sauce — exactly how it should be."</p>
+            <p class="who">— Regular customer, Extension 6</p>
+          </div>
+
+          <div class="testimonial">
+            <div class="stars" aria-label="5 out of 5 stars">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-4-6.3 4 1.7-7L2 9.2l7.1-.6z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-4-6.3 4 1.7-7L2 9.2l7.1-.6z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-4-6.3 4 1.7-7L2 9.2l7.1-.6z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-4-6.3 4 1.7-7L2 9.2l7.1-.6z"/></svg>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-4-6.3 4 1.7-7L2 9.2l7.1-.6z"/></svg>
+            </div>
+            <p class="quote">"WhatsApped my order on the way to Crystal Mall and it was ready by the time I parked. That chicken tikka fillet is the new favourite."</p>
+            <p class="who">— Weekly regular</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="insta-head">
+            <h3 style="font-family: var(--font-body); text-transform:none; font-weight:800; color:var(--color-cream); font-size:1.05rem;">@IkkiesTikka6</h3>
+            <span>Follow along</span>
+          </div>
+          <div class="insta-grid">
+            <div class="insta-item"><img src="assets/img/item-1.jpg" alt="Chicken tikka fillet bunny close up" loading="lazy"></div>
+            <div class="insta-item"><img src="assets/img/item-2.jpg" alt="Half beef curry bunny close up" loading="lazy"></div>
+            <div class="insta-item"><img src="assets/img/item-3.jpg" alt="Russian bunny special close up" loading="lazy"></div>
+            <div class="insta-item"><img src="assets/img/hero-poster.jpg" alt="Ikkie's Tikka6 storefront at Crystal Mall" loading="lazy"></div>
+            <div class="insta-item"><img src="assets/img/menu-poster.jpg" alt="Ikkie's Tikka6 menu board" loading="lazy"></div>
+            <div class="insta-item"><img src="assets/img/item-1.jpg" alt="Loaded chips and grilled chicken" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOCATION & HOURS ============ -->
+  <section class="location section" id="location">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Find us at Crystal Mall</span>
+        <h2>Location &amp; hours</h2>
+      </div>
+
+      <div class="location-grid">
+        <div class="location-card">
+          <div class="location-row">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <div>
+              <h4>Address</h4>
+              <p>44 George Elliot Avenue, Extension 6, Crystal Mall, Eldorado Park</p>
+            </div>
+          </div>
+          <div class="location-row">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <div>
+              <h4>Hours <span style="opacity:.6; font-weight:600;">(sample — confirm before publishing)</span></h4>
+              <ul class="hours-list">
+                <li><span>Mon – Thu</span><span>10:00 – 20:00</span></li>
+                <li><span>Fri – Sat</span><span>10:00 – 21:00</span></li>
+                <li><span>Sunday</span><span>10:00 – 19:00</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="location-row">
+            <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.76.46 3.48 1.34 5L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></svg>
+            <div>
+              <h4>Call / WhatsApp</h4>
+              <p><a href="tel:+27789777456">078 977 7456</a></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-frame">
+          <iframe
+            title="Map to Ikkie's Tikka6, Crystal Mall, Eldorado Park"
+            src="https://www.google.com/maps?q=44+George+Elliot+Avenue,+Extension+6,+Crystal+Mall,+Eldorado+Park&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT STRIP ============ -->
+  <section class="contact-strip" id="contact">
+    <div class="container contact-strip-inner">
+      <div>
+        <h2>Order now — good food, great vibes.</h2>
+        <p>Available now at Ikkie's — Crystal Mall.</p>
+        <div class="numbers">
+          <a href="tel:+27789777456">078 977 7456</a>
+        </div>
+      </div>
+
+      <div class="contact-strip-actions">
+        <a class="btn btn-primary" data-wa-general href="#">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.76.46 3.48 1.34 5L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.55-3.7 8.23-8.25 8.23zm4.52-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.65.81-.79.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.4 1.02 2.57.12.17 1.75 2.67 4.24 3.74.59.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+          Chat on WhatsApp
+        </a>
+        <div class="social-icons">
+          <a href="https://www.facebook.com/IkkiesTikka6" aria-label="Ikkie's Tikka6 on Facebook" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5H16l.5-3H13.5V8.5c0-.9.25-1.5 1.55-1.5H16.5V4.3C16.2 4.26 15.2 4.17 14 4.17 11.6 4.17 10 5.63 10 8.2v2.3H7.5v3H10V21z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/IkkiesTikka6" aria-label="Ikkie's Tikka6 on Instagram" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@IkkiesTikka6" aria-label="Ikkie's Tikka6 on TikTok" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 3c.4 2 2 3.4 4 3.6V9c-1.4 0-2.8-.4-4-1.2V15a5 5 0 1 1-4-4.9v2.2a2.8 2.8 0 1 0 2 2.7V3z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container footer-row">
+    <a href="#top" class="logo" aria-label="Ikkie's Tikka6 home">
+      <span class="logo-script">Ikkie's</span>
+      <span class="logo-main" style="font-size:1.3rem;">TIKKA<span>6</span></span>
+    </a>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#location">Location</a>
+      <a href="#contact">Contact</a>
+      <a href="#">Privacy Policy</a>
+    </nav>
+    <p class="footer-copy">&copy; <span id="year">2026</span> Ikkie's Tikka6, Crystal Mall. All rights reserved.</p>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa-general href="#" aria-label="Chat with Ikkie's Tikka6 on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.76.46 3.48 1.34 5L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.11.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.55-3.7 8.23-8.25 8.23zm4.52-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.4-.12-.56.13-.17.25-.65.81-.79.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.4 1.02 2.57.12.17 1.75 2.67 4.24 3.74.59.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>
+</a>
+
+<script>
+/* ==========================================================================
+   Ikkie's Tikka6 — main.js
+   No external frameworks. Handles: mobile menu, smooth scroll, menu tabs,
+   WhatsApp click-to-chat links.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  /* ---------- Mobile hamburger menu ---------- */
+  var hamburger = document.querySelector("[data-hamburger]");
+  var mobileMenu = document.querySelector("[data-mobile-menu]");
+
+  function closeMobileMenu() {
+    if (!mobileMenu) return;
+    mobileMenu.classList.remove("is-open");
+    if (hamburger) hamburger.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+  }
+
+  function toggleMobileMenu() {
+    if (!mobileMenu) return;
+    var isOpen = mobileMenu.classList.toggle("is-open");
+    if (hamburger) hamburger.setAttribute("aria-expanded", String(isOpen));
+    document.body.style.overflow = isOpen ? "hidden" : "";
+  }
+
+  if (hamburger && mobileMenu) {
+    hamburger.addEventListener("click", toggleMobileMenu);
+    mobileMenu.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", closeMobileMenu);
+    });
+  }
+
+  /* ---------- Smooth scroll for in-page anchors ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      var id = link.getAttribute("href");
+      if (!id || id === "#") return;
+      var target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      var navHeight = document.querySelector(".site-header")
+        ? document.querySelector(".site-header").offsetHeight
+        : 0;
+      var top =
+        target.getBoundingClientRect().top + window.pageYOffset - navHeight - 12;
+      window.scrollTo({ top: top, behavior: "smooth" });
+    });
+  });
+
+  /* ---------- Menu tabs (Starters & Sides / Bunnies / Curry Bunnies) ---------- */
+  var tabs = document.querySelectorAll("[data-menu-tab]");
+  var panels = document.querySelectorAll("[data-menu-panel]");
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var target = tab.getAttribute("data-menu-tab");
+
+      tabs.forEach(function (t) {
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.setAttribute("aria-selected", "true");
+
+      panels.forEach(function (panel) {
+        panel.classList.toggle(
+          "is-active",
+          panel.getAttribute("data-menu-panel") === target
+        );
+      });
+    });
+  });
+
+  /* ---------- WhatsApp click-to-chat ----------
+     Every element with [data-wa-item] builds a wa.me link with a
+     prefilled, URL-encoded order message specific to that menu item.
+     The base number comes from data-wa-number on <body>.
+  ------------------------------------------------- */
+  var body = document.body;
+  var waNumber = body.getAttribute("data-wa-number") || "";
+
+  function buildWaLink(message) {
+    var encoded = encodeURIComponent(message);
+    return "https://wa.me/" + waNumber + "?text=" + encoded;
+  }
+
+  document.querySelectorAll("[data-wa-item]").forEach(function (el) {
+    var item = el.getAttribute("data-wa-item");
+    var price = el.getAttribute("data-wa-price") || "";
+    var message =
+      "Hi Ikkie's Tikka6! I'd like to order: " +
+      item +
+      (price ? " (" + price + ")" : "") +
+      ". Is it available right now?";
+    el.setAttribute("href", buildWaLink(message));
+    el.setAttribute("target", "_blank");
+    el.setAttribute("rel", "noopener noreferrer");
+  });
+
+  document.querySelectorAll("[data-wa-general]").forEach(function (el) {
+    var message =
+      "Hi Ikkie's Tikka6! I'd like to place an order / ask a question.";
+    el.setAttribute("href", buildWaLink(message));
+    el.setAttribute("target", "_blank");
+    el.setAttribute("rel", "noopener noreferrer");
+  });
+
+  /* ---------- Sticky header shadow on scroll ---------- */
+  var header = document.querySelector(".site-header");
+  if (header) {
+    var onScroll = function () {
+      header.style.boxShadow =
+        window.scrollY > 8 ? "0 8px 24px rgba(0,0,0,0.35)" : "none";
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+})();
+
+</script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
